@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers: static assets from ./dist, plus a tiny Worker for the application form (/api/apply).
+  "name": "artisfinishing",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+  // Secrets (set in the Cloudflare dashboard or with `wrangler secret put`):
+  //   APPLY_WEBHOOK_URL     Google Apps Script web-app URL (see scripts/apply-webhook.gs)
+  //   APPLY_WEBHOOK_SECRET  any long random string; paste the same value into the Apps Script
+}

@@ -1,0 +1,12 @@
+---
+// Responsive <picture> for images in /public/images (name-<width>.webp + .png/.jpg fallback).
+interface Props { name: string; widths: number[]; ratio: [number, number]; alt: string; ext?: 'png' | 'jpg'; sizes?: string; class?: string; eager?: boolean }
+const { name, widths, ratio, alt, ext = 'png', sizes = '100vw', class: cls = '', eager = false } = Astro.props;
+const big = widths[widths.length - 1];
+const set = (e: string) => widths.map((w) => `/images/${name}-${w}.${e} ${w}w`).join(', ');
+---
+<picture>
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img src={`/images/${name}-${big}.${ext}`} srcset={set(ext)} sizes={sizes} alt={alt} width={ratio[0]} height={ratio[1]}
+    class={cls} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
+</picture>

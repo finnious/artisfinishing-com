@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import TierCard from '../components/TierCard.astro';
+import ApplyBand from '../components/ApplyBand.astro';
+import { TIERS, money } from '../data/tiers';
+
+const rows = TIERS.flatMap((t) => t.items.map((i) => ({ ...i, level: t.level })));
+const fit = [
+  { q: 'You have a merch table and an empty cooler.', a: TIERS[0] },
+  { q: 'You have fans who would pay to meet you, and you have a freezer.', a: TIERS[1] },
+  { q: 'You want your fans to think of you every time they open the freezer.', a: TIERS[2] },
+];
+---
+<Base title="The System: three packages, one freezer" description="The Cold Chain Method™ in three packages: The Merch Table Method ($297), Meet, Greet & Eat ($997) and the Fillet of the Month Club ($4,997). Enrollment by application." og="the-system">
+
+  <section class="rays relative overflow-hidden border-b-[3px] border-ink" style="--ray-a:#F5B800;--ray-b:#F8C93A">
+    <div class="halftone absolute inset-0"></div>
+    <div class="wrap relative grid items-center gap-8 py-12 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h1 class="text-6xl sm:text-8xl">Three packages. One freezer.</h1>
+        <p class="mt-6 max-w-xl text-lg sm:text-xl">The Cold Chain Method™ takes you from a foam cooler at the merch table to a monthly frozen-food subscription with your band's name on the box. Each level includes everything before it.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="#packages" class="btn btn-paper">See the packages</a>
+          <a href="/apply/" class="btn btn-red">Apply now</a>
+        </div>
+      </div>
+      <Pic name="mastermind" widths={[520, 900]} ratio={[1000, 1000]} alt="Will Finney seated with fingers steepled under a banner reading Freezer Burn Mastermind" sizes="(min-width: 1024px) 460px, 90vw" class="mx-auto h-auto w-full max-w-[460px]" eager />
+    </div>
+  </section>
+
+  <section id="packages" class="bg-paper">
+    <div class="wrap py-16 sm:py-20">
+      <div class="grid items-start gap-8 lg:grid-cols-3">
+        {TIERS.map((t) => <TierCard tier={t} full />)}
+      </div>
+      <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-ink/70">Enrollment is by application. No payment is collected on this site. Prices are per band, per cohort. Chicken sold separately, and kept frozen.</p>
+    </div>
+  </section>
+
+  <section class="border-y-[3px] border-ink bg-ice">
+    <div class="wrap py-16 sm:py-20">
+      <h2 class="text-5xl sm:text-6xl">Which package is right for you?</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {fit.map((f) => (
+          <a href={`#${f.a.id}`} class="card block p-6 no-underline transition-transform hover:-translate-y-1">
+            <p class="text-lg">{f.q}</p>
+            <p class="mt-4 font-display text-3xl text-red">{f.a.name} →</p>
+            <p class="font-display text-xl">{money(f.a.price)}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="wrap py-16 sm:py-20">
+      <h2 class="text-5xl sm:text-6xl">Every benefit, side by side.</h2>
+      <div class="mt-8 overflow-x-auto border-[3px] border-ink bg-frost shadow-[8px_8px_0_#16120F]">
+        <table class="w-full min-w-[640px] border-collapse text-left">
+          <thead>
+            <tr class="border-b-[3px] border-ink">
+              <th scope="col" class="p-4 font-display text-xl font-normal">Benefit</th>
+              {TIERS.map((t) => (
+                <th scope="col" class:list={['w-36 border-l-[3px] border-ink p-4 text-center font-display text-lg font-normal', { ice: 'bg-ice', gold: 'bg-gold', red: 'bg-red text-paper' }[t.color]]}>
+                  {t.name}<br /><span class="text-2xl">{money(t.price)}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr class="border-b border-ink/20 odd:bg-paper/50">
+                <th scope="row" class="p-3 font-semibold">{r.name}</th>
+                {TIERS.map((t) => (
+                  <td class="border-l-[3px] border-ink p-3 text-center">
+                    {r.level <= t.level
+                      ? <svg viewBox="0 0 24 24" class="mx-auto h-6 w-6" role="img" aria-label="Included"><g stroke="#16120F" stroke-width="2.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/></g></svg>
+                      : <span class="text-ink/30" aria-label="Not included">—</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="halftone-light bg-ink text-paper">
+    <div class="wrap grid gap-10 py-16 sm:py-20 md:grid-cols-2">
+      <div>
+        <h2 class="text-5xl sm:text-6xl">The Cold Promise.</h2>
+        <p class="mt-4 text-lg text-paper/85">We can't promise you'll sell out. Nobody can, and anyone who does is selling you something. We can promise three things:</p>
+      </div>
+      <ol class="space-y-5">
+        <li class="border-l-[6px] border-gold pl-5"><p class="font-display text-3xl">Will reads every application.</p><p class="text-paper/80">Personally. Usually standing next to a freezer.</p></li>
+        <li class="border-l-[6px] border-ice pl-5"><p class="font-display text-3xl">Every box leaves frozen.</p><p class="text-paper/80">What happens in your van is between you and the Thaw-Time Tracker.</p></li>
+        <li class="border-l-[6px] border-red pl-5"><p class="font-display text-3xl">You'll never look at a merch table the same way.</p><p class="text-paper/80">That one's guaranteed.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <ApplyBand title="Your cooler is empty. Let's fix that." />
+</Base>

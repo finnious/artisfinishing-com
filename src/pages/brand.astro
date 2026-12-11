@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { LOGO } from '../data/site';
+
+const options = [
+  { k: 'a', name: 'The Drumstick Badge', why: 'A guitar neck crossed with a chicken drumstick inside a gig-poster badge. Works as a sticker, favicon, cooler decal and merch print. Recommended.' },
+  { k: 'b', name: 'The Price Tag', why: 'The red sticker from every frozen box, promoted to a logo. Loudest on social, weakest at small sizes.' },
+  { k: 'c', name: 'The Pick Flake', why: 'A guitar pick with a snowflake: music + frozen in one shape. Cleanest and most "real company."' },
+  { k: 'd', name: 'The Wood Type Stack', why: 'Pure gig-poster lettering with the "IS" as a price sticker. Best on posters and T-shirts.' },
+] as const;
+const colors = [
+  { n: 'Ink', h: '#16120F', use: 'Text, outlines, hard shadows', dark: true },
+  { n: 'Poster Paper', h: '#F3EBDC', use: 'Default background' },
+  { n: 'Freezer Ice', h: '#7FD0F0', use: 'Primary field color' },
+  { n: 'Price Tag Red', h: '#E0301E', use: 'Calls to action, stickers', dark: true },
+  { n: 'Guru Gold', h: '#F5B800', use: 'Packages, highlights, sunbursts' },
+  { n: 'Fillet Pink', h: '#F4A391', use: 'The Dream, 404, accents' },
+  { n: 'Deep Cold', h: '#0C3B57', use: 'Tees, calculators, rare depth', dark: true },
+  { n: 'Frost', h: '#FBF8F1', use: 'Cards and inputs' },
+];
+const voice = [
+  ['Deadpan, always.', 'The site never winks. It believes in the cold chain completely.'],
+  ['Guru structure, gig-poster soul.', 'Use infomercial moves (levels, badges, scarcity, a binder called The System) in screen-printed clothes.'],
+  ['Real limits stay real.', 'No earnings promises, no fake customers, no payment on the site. Food-safety and permit lines are sincere.'],
+  ['Short sentences. Big type.', 'Headlines in Anton, eight words or fewer when possible.'],
+  ['Chicken is never gross.', 'Frozen, boxed, labeled, proud. No raw-meat imagery.'],
+];
+---
+<Base title="Brand style sheet" description="ArtIsFinishing brand style sheet: logo options, colors, type and voice." noindex>
+  <section class="relative border-b-[3px] border-ink bg-gold">
+    <div class="halftone absolute inset-0"></div>
+    <div class="wrap relative py-12">
+      <h1 class="text-6xl sm:text-8xl">Brand style sheet</h1>
+      <p class="mt-3 max-w-2xl text-lg">Gig poster meets guru infomercial. Internal page, not linked in navigation and hidden from search. Current logo in use: <strong>Option {LOGO.toUpperCase()}</strong>. Change it in <code>src/data/site.ts</code>.</p>
+    </div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="wrap py-14">
+      <h2 class="text-5xl">1. Logo options: pick one</h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        {options.map((o) => (
+          <article class:list={['card p-6', o.k === LOGO && 'outline outline-4 outline-offset-4 outline-red']}>
+            <p class="font-display text-2xl">Option {o.k.toUpperCase()}: {o.name}{o.k === LOGO && <span class="ml-2 bg-red px-2 text-base text-paper">In use</span>}</p>
+            <p class="mt-1 text-sm">{o.why}</p>
+            <div class="mt-5 grid grid-cols-[1fr_1.4fr] items-center gap-5">
+              <div class="grid h-44 place-items-center bg-paper p-3 text-ink"><Logo kind="mark" option={o.k} class="max-h-40 w-auto max-w-full" /></div>
+              <div class="space-y-3">
+                <div class="grid h-20 place-items-center bg-paper px-3 text-ink"><Logo option={o.k} class="h-14 w-auto max-w-full" /></div>
+                <div class="grid h-20 place-items-center bg-ink px-3 text-paper"><Logo option={o.k} class="h-14 w-auto max-w-full" /></div>
+              </div>
+            </div>
+            <p class="mt-4 text-sm"><a class="font-semibold text-red underline" href={`/brand/logo-${o.k}-mark.svg`}>Mark SVG</a> · <a class="font-semibold text-red underline" href={`/brand/logo-${o.k}-lockup.svg`}>Lockup SVG</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y-[3px] border-ink bg-frost">
+    <div class="wrap py-14">
+      <h2 class="text-5xl">2. Color</h2>
+      <p class="mt-2 max-w-2xl">Flat poster fields, edge to edge. One field color per section, ink outlines on everything, hard offset shadows (never blurred).</p>
+      <div class="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4">
+        {colors.map((c) => (
+          <div class="border-[3px] border-ink shadow-[5px_5px_0_#16120F]">
+            <div class:list={['grid h-28 place-items-end p-3 font-display text-xl', c.dark ? 'text-paper' : 'text-ink']} style={`background:${c.h}`}>{c.h}</div>
+            <div class="border-t-[3px] border-ink bg-paper p-3"><p class="font-bold">{c.n}</p><p class="text-sm">{c.use}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="wrap grid gap-8 py-14 md:grid-cols-2">
+      <div>
+        <h2 class="text-5xl">3. Type</h2>
+        <div class="mt-6 space-y-6">
+          <div><p class="text-sm font-semibold">Anton: headlines, prices, buttons</p><p class="font-display text-6xl">Pick your temperature.</p></div>
+          <div><p class="text-sm font-semibold">Alfa Slab One: logo, quotes, wood-type moments</p><p class="font-slab text-4xl">“I have a cold chain.”</p></div>
+          <div><p class="text-sm font-semibold">Permanent Marker: Will's handwritten callouts, one per section max</p><p class="marker text-4xl text-red">this is the system ↓</p></div>
+          <div><p class="text-sm font-semibold">Work Sans: body copy, forms, fine print</p><p class="text-lg">The Cold Chain Method™ is Will Finney's profitable system for selling frozen chicken on tour.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-5xl">4. Components</h2>
+        <div class="mt-6 flex flex-wrap gap-4"><span class="btn btn-red">Apply now</span><span class="btn btn-gold">See the system</span><span class="btn btn-paper">Compare</span></div>
+        <div class="mt-8 flex items-center gap-6">
+          <span class="sticker h-28 w-28 -rotate-12 text-3xl leading-none">$997</span>
+          <span class="border-[3px] border-ink bg-ink px-3 py-1 font-display text-lg text-gold rotate-2">Most popular</span>
+        </div>
+        <div class="card mt-8 p-5"><p class="font-display text-2xl">Card</p><p>Frost fill, 3px ink border, 8px hard shadow.</p></div>
+        <p class="mt-6 text-sm">Textures: halftone dots over field colors, sunburst rays behind cutouts. Icons: the six-arm snowflake doubles as a bullet and a checkmark.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t-[3px] border-ink bg-ice">
+    <div class="wrap grid gap-8 py-14 md:grid-cols-2">
+      <div>
+        <h2 class="text-5xl">5. Voice</h2>
+        <ul class="mt-6 space-y-4">{voice.map(([h, p]) => <li><p class="font-display text-2xl">{h}</p><p>{p}</p></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="text-5xl">6. Images</h2>
+        <ul class="mt-6 list-disc space-y-3 pl-6">
+          <li>Will appears as a die-cut sticker (white border, hard shadow) from the On Ramp shoot, polo recolored to black.</li>
+          <li>Props around Will are cartoon: coolers, chest freezers, boxes, guitars, sunbursts, snowflakes.</li>
+          <li>Realistic AI images are captioned "Illustration" and never show a real festival's logo, a real band or a real brand.</li>
+          <li>Never show Will endorsed by a real band or venue. Biographical mentions only.</li>
+          <li>Regenerate scenes and social cards with <code>npm run scenes</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

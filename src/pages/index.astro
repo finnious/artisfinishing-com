@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import TierCard from '../components/TierCard.astro';
+import ApplyBand from '../components/ApplyBand.astro';
+import { TIERS } from '../data/tiers';
+import { DREAMS } from '../data/dreams';
+import { FAQ } from '../data/faq';
+
+const steps = [
+  { n: 'Cool', t: 'Sell from the merch table', d: 'Foam coolers next to the shirts. Frozen chicken your audience can take home tonight.', c: 'bg-ice' },
+  { n: 'Greet', t: 'Serve your brand at VIP', d: 'Paid meet-and-greets where fans meet the band and taste the product. Premium tickets, premium protein.', c: 'bg-gold' },
+  { n: 'Recur', t: 'Subscribe your fans', d: 'A monthly frozen-food club that follows your tour. When you play their town, their box arrives.', c: 'bg-fillet' },
+];
+const pains = [
+  { h: 'Streams pay a fraction of a cent.', p: 'It takes a lot of plays to buy one box of chicken. It takes one box of chicken to buy one box of chicken.' },
+  { h: 'A fan buys your shirt once.', p: 'Nobody needs your tour tee twice. Everybody needs dinner twice a day.' },
+  { h: 'Every fan already owns a freezer.', p: "It's in their house right now. Half empty. That's not a kitchen appliance. That's a market." },
+];
+---
+<Base title="The Cold Chain Method™ for touring musicians" description="Your merch table is leaving money in the cooler. ArtIsFinishing is the profitable system for touring musicians who sell frozen chicken on tour. Apply for Cohort 1." og="home">
+
+  <!-- Hero -->
+  <section class="rays relative overflow-hidden border-b-[3px] border-ink" style="--ray-a:#7FD0F0;--ray-b:#9ADBF4">
+    <div class="halftone absolute inset-0"></div>
+    <div class="wrap relative grid items-center gap-8 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-16">
+      <div>
+        <p class="inline-block -rotate-1 border-[3px] border-ink bg-paper px-3 py-1 font-display text-lg">For touring musicians who are done counting T-shirts</p>
+        <h1 class="mt-5 text-6xl sm:text-7xl xl:text-8xl">Your merch table is leaving money in the cooler.</h1>
+        <p class="mt-6 max-w-xl text-lg sm:text-xl"><strong>The Cold Chain Method™</strong> is Will Finney's profitable system for selling frozen chicken on tour. Keep the music. Add the margins. Count pounds, not shirts.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/apply/" class="btn btn-red">Apply for Cohort 1</a>
+          <a href="/the-system/" class="btn btn-paper">See the system</a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-display text-xl">
+          <li>3 packages</li><li aria-hidden="true">·</li><li>1 freezer</li><li aria-hidden="true">·</li><li>0 record labels required</li>
+        </ul>
+      </div>
+      <div class="relative mx-auto w-full max-w-[560px]">
+        <Pic name="hero-system" widths={[560, 900]} ratio={[1000, 1100]} alt="Will Finney smiling and pointing at a black binder labeled The System" sizes="(min-width: 1024px) 560px, 92vw" class="h-auto w-full" eager />
+        <p class="marker absolute bottom-[6%] right-[-2%] hidden -rotate-6 text-2xl sm:block">↑ this is the system</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="halftone-light bg-ink text-paper">
+    <div class="wrap py-16 sm:py-20">
+      <h2 class="max-w-3xl text-5xl sm:text-7xl">35 shirts used to be a <span class="text-gold">good night.</span></h2>
+      <p class="mt-5 max-w-2xl text-lg text-paper/85">You practiced for years. You booked the room. You drove nine hours. Then you stood behind a folding table and hoped somebody wanted a medium.</p>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {pains.map((x, i) => (
+          <div class="border-[3px] border-paper/80 p-6">
+            <p class="font-display text-6xl text-red">0{i + 1}</p>
+            <h3 class="mt-2 text-3xl">{x.h}</h3>
+            <p class="mt-3 text-paper/80">{x.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- The method -->
+  <section class="bg-paper">
+    <div class="wrap grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2">
+      <div>
+        <h2 class="text-5xl sm:text-6xl">The Cold Chain Method™</h2>
+        <p class="mt-4 max-w-xl text-lg">Three moves. One cooler at a time. Every package builds on the last, so you can start at the merch table and end up in your fans' freezers every month.</p>
+        <ol class="mt-8 space-y-5">
+          {steps.map((s, i) => (
+            <li class="card flex gap-5 p-5">
+              <span class:list={['grid h-16 w-16 shrink-0 place-items-center border-[3px] border-ink font-display text-3xl', s.c]}>{i + 1}</span>
+              <div><h3 class="text-3xl">{s.n}: <span class="font-sans text-xl font-bold">{s.t}</span></h3><p class="mt-1">{s.d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <Pic name="merch-table" widths={[700, 1200]} ratio={[1300, 950]} alt="Will Finney behind a merch table with foam coolers that say Ask me about the chicken, boxes of frozen chicken breast fillets and a red guitar" sizes="(min-width: 1024px) 560px, 92vw" class="h-auto w-full" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="rays relative overflow-hidden border-y-[3px] border-ink" style="--ray-a:#F5B800;--ray-b:#F8C93A">
+    <div class="halftone absolute inset-0"></div>
+    <div class="wrap relative py-16 sm:py-20">
+      <div class="text-center">
+        <h2 class="text-5xl sm:text-7xl">Pick your temperature.</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg">Three packages. Each one includes everything below it. Enrollment is by application only.</p>
+      </div>
+      <div class="mt-14 grid items-start gap-8 lg:grid-cols-3">
+        {TIERS.map((t) => <TierCard tier={t} />)}
+      </div>
+      <p class="mt-10 text-center"><a href="/the-system/" class="btn btn-paper">Compare every benefit</a></p>
+    </div>
+  </section>
+
+  <!-- Supply -->
+  <section class="bg-paper">
+    <div class="wrap grid items-center gap-10 py-16 sm:py-20 md:grid-cols-[0.8fr_1.2fr]">
+      <figure class="mx-auto max-w-sm -rotate-2 border-[3px] border-ink bg-frost p-3 shadow-[8px_8px_0_#16120F]">
+        <Pic name="boxes-freezer" widths={[480, 784]} ratio={[784, 1168]} ext="jpg" alt="Stacks of white boxes labeled IQF frozen chicken breast fillets" sizes="(min-width: 768px) 360px, 80vw" class="h-auto w-full" />
+        <figcaption class="mt-2 text-sm text-ink/70">Your future inventory. (Illustration.)</figcaption>
+      </figure>
+      <div>
+        <h2 class="text-5xl sm:text-6xl">The supply chain is handled.</h2>
+        <p class="mt-4 text-lg">Most systems tell you to "find a product." Will already found one. Through his day job, he has access to frozen proteins. Pallets of them. IQF, individually quick frozen, boxed and ready to ride in a cooler.</p>
+        <p class="mt-4 text-lg">You bring the crowd. The Cold Chain Method™ brings the chicken, the scripts, the stickers and the spreadsheet.</p>
+        <p class="marker mt-6 text-3xl text-red">Streams = pennies. Fillets = bills.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dream -->
+  <section class="halftone border-y-[3px] border-ink bg-fillet">
+    <div class="wrap py-16 sm:py-20">
+      <h2 class="max-w-3xl text-5xl sm:text-6xl">We don't have testimonials yet. We have the dream.</h2>
+      <p class="mt-4 max-w-2xl text-lg">Cohort 1 hasn't hit the road. Here's what every musician pictures when they apply.</p>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {DREAMS.slice(0, 3).map((d) => (
+          <figure class="card flex flex-col p-6">
+            <blockquote class="font-slab text-2xl leading-snug">“{d.q}”</blockquote>
+            <figcaption class="mt-auto pt-4 text-sm font-semibold text-ink/70">— {d.who}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="mt-10"><a href="/the-dream/" class="btn btn-paper">See the whole dream</a></p>
+    </div>
+  </section>
+
+  <!-- Meet Will -->
+  <section class="bg-ice">
+    <div class="wrap grid items-center gap-10 py-16 sm:py-20 md:grid-cols-2">
+      <Pic name="will-freezer" widths={[520, 900]} ratio={[1000, 1050]} alt="Will Finney, arms crossed and smiling, next to a chest freezer labeled Cold Chain Certified" sizes="(min-width: 768px) 520px, 92vw" class="mx-auto h-auto w-full max-w-[520px]" />
+      <div>
+        <h2 class="text-5xl sm:text-6xl">Meet your coach.</h2>
+        <p class="mt-4 text-lg">Will Finney has seen Widespread Panic more than a hundred times and has missed only two of Phish's Dick's runs. He has stood in more merch lines than most bands have played shows. He's learning guitar. And he has access to frozen proteins.</p>
+        <p class="mt-4 text-lg">That's not a résumé. That's a cold chain.</p>
+        <p class="mt-8"><a href="/about/" class="btn btn-paper">Read Will's story</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ teaser -->
+  <section class="bg-paper">
+    <div class="wrap py-16 sm:py-20">
+      <h2 class="text-5xl sm:text-6xl">Questions, answered cold.</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {FAQ.slice(0, 4).map((f) => (
+          <details class="card group p-5">
+            <summary class="cursor-pointer list-none font-display text-2xl [&::-webkit-details-marker]:hidden">{f.q} <span class="float-right text-red group-open:rotate-45 inline-block transition-transform">+</span></summary>
+            <p class="mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-8"><a href="/faq/" class="font-semibold text-red underline">All questions →</a></p>
+    </div>
+  </section>
+
+  <ApplyBand />
+</Base>

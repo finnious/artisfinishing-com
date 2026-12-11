@@ -1,0 +1,32 @@
+---
+import { money, type Tier } from '../data/tiers';
+interface Props { tier: Tier; full?: boolean }
+const { tier, full = false } = Astro.props;
+const head = { ice: 'bg-ice text-ink', gold: 'bg-gold text-ink', red: 'bg-red text-paper' }[tier.color];
+const items = full ? tier.items : tier.items.slice(0, 4);
+---
+<article id={tier.id} class:list={['card relative flex flex-col', tier.level === 2 && 'lg:-translate-y-4']}>
+  {tier.badge && <p class="absolute -top-4 right-4 rotate-2 border-[3px] border-ink bg-ink px-3 py-1 font-display text-base tracking-wide text-gold">{tier.badge}</p>}
+  <div class:list={['border-b-[3px] border-ink p-6', head]}>
+    <p class="font-display text-lg tracking-wide opacity-80">Level {tier.level}</p>
+    <h3 class="mt-1 text-4xl">{tier.name}</h3>
+    <p class="mt-3 font-display text-6xl">{money(tier.price)}</p>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <p class="font-semibold">{tier.pitch}</p>
+    <p class="mt-2 text-sm text-ink/70"><strong>Built for:</strong> {tier.forWho}</p>
+    {tier.includesPrev && <p class="mt-5 font-display text-lg text-red">{tier.includesPrev}</p>}
+    <ul class="mt-3 space-y-3">
+      {items.map((i) => (
+        <li class="flex gap-3">
+          <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0" aria-hidden="true"><g stroke="#16120F" stroke-width="2.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/></g></svg>
+          <span><strong>{i.name}.</strong>{full && <span class="text-ink/80"> {i.desc}</span>}</span>
+        </li>
+      ))}
+      {!full && <li class="pl-8 text-sm font-semibold text-ink/70">+ {tier.items.length - 4} more</li>}
+    </ul>
+    <div class="mt-auto pt-6">
+      <a href={`/apply/?package=${tier.id}`} class:list={['btn w-full', tier.level === 2 ? 'btn-red' : 'btn-paper']}>Apply for Level {tier.level}</a>
+    </div>
+  </div>
+</article>

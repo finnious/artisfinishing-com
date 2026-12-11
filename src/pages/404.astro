@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+---
+<Base title="Page not found" description="This page has thawed." noindex>
+  <section class="relative overflow-hidden bg-fillet">
+    <div class="halftone absolute inset-0"></div>
+    <div class="wrap relative grid items-center gap-8 py-14 md:grid-cols-2">
+      <div>
+        <h1 class="text-7xl sm:text-8xl">This page has thawed.</h1>
+        <p class="mt-4 text-lg">Whatever was here sat out too long. Don't eat it. Head back to something still frozen.</p>
+        <div class="mt-8 flex flex-wrap gap-4"><a href="/" class="btn btn-paper">Home</a><a href="/the-system/" class="btn btn-red">The System</a></div>
+      </div>
+      <Pic name="will-404" widths={[480, 800]} ratio={[900, 1000]} alt="Will Finney with arms crossed and a stamp reading Thawed" sizes="(min-width: 768px) 440px, 80vw" class="mx-auto h-auto w-full max-w-[440px]" eager />
+    </div>
+  </section>
+</Base>

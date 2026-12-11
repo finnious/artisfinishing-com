@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@fontsource/anton/400.css";
+@import "@fontsource/alfa-slab-one/400.css";
+@import "@fontsource/permanent-marker/400.css";
+@import "@fontsource-variable/work-sans/wght.css";
+
+/* ArtIsFinishing brand tokens. Full rules: BRAND.md and /brand/ */
+@theme {
+  --color-ink: #16120F;
+  --color-paper: #F3EBDC;
+  --color-ice: #7FD0F0;
+  --color-cold: #0C3B57;
+  --color-red: #E0301E;
+  --color-gold: #F5B800;
+  --color-fillet: #F4A391;
+  --color-frost: #FBF8F1;
+
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-slab: "Alfa Slab One", "Rockwell", Georgia, serif;
+  --font-marker: "Permanent Marker", "Comic Sans MS", cursive;
+  --font-sans: "Work Sans Variable", "Work Sans", system-ui, sans-serif;
+
+  --shadow-hard: 5px 5px 0 var(--color-ink);
+  --shadow-hard-lg: 8px 8px 0 var(--color-ink);
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { scroll-padding-top: 96px; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-size: 17px; line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; line-height: 1.02; font-weight: 400; }
+  a { text-underline-offset: 3px; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+  /* Buttons: hard-shadow poster buttons */
+  .btn { @apply inline-flex items-center justify-center gap-2 border-[3px] border-ink px-6 py-3 font-display text-xl tracking-wide no-underline transition-transform; box-shadow: var(--shadow-hard); min-height: 52px; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--color-ink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--color-ink); }
+  .btn-red { @apply bg-red text-paper; }
+  .btn-gold { @apply bg-gold text-ink; }
+  .btn-paper { @apply bg-paper text-ink; }
+
+  /* Poster textures */
+  .halftone { background-image: radial-gradient(rgb(22 18 15 / .14) 1.5px, transparent 1.7px); background-size: 14px 14px; }
+  .halftone-light { background-image: radial-gradient(rgb(243 235 220 / .10) 1.5px, transparent 1.7px); background-size: 14px 14px; }
+  .rays { background: repeating-conic-gradient(from 0deg at 50% 60%, var(--ray-a) 0 7.5deg, var(--ray-b) 7.5deg 15deg); }
+
+  /* Price sticker */
+  .sticker { @apply inline-grid place-items-center rounded-full border-[3px] border-ink bg-red text-center font-display text-paper; box-shadow: var(--shadow-hard); }
+
+  /* Marker callouts */
+  .marker { @apply font-marker; line-height: 1.15; }
+
+  /* Card */
+  .card { @apply border-[3px] border-ink bg-frost; box-shadow: var(--shadow-hard-lg); }
+
+  /* Long-form text */
+  .prose-af { @apply text-[17px] leading-relaxed; }
+  .prose-af p, .prose-af ul, .prose-af ol { @apply my-4; }
+  .prose-af h2 { @apply mt-10 mb-3 text-4xl; }
+  .prose-af h3 { @apply mt-8 mb-2 text-2xl; }
+  .prose-af ul { @apply list-disc pl-6; }
+  .prose-af ol { @apply list-decimal pl-6; }
+  .prose-af a { @apply font-semibold text-red underline; }
+
+  /* Form controls */
+  .field { @apply block; }
+  .field > span { @apply mb-1 block font-semibold; }
+  .field small { @apply mt-1 block text-sm text-ink/70; }
+  .input { @apply w-full border-[3px] border-ink bg-frost px-3 py-2.5 text-base text-ink; min-height: 48px; font-size: 16px; }
+  .input:focus { outline: 3px solid var(--color-gold); outline-offset: 0; }
+  textarea.input { min-height: 110px; }
+}

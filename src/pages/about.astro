@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import ApplyBand from '../components/ApplyBand.astro';
+import { SITE } from '../data/site';
+
+const stats = [
+  { n: '100+', l: 'Widespread Panic shows seen', c: 'bg-gold' },
+  { n: '2', l: "Phish Dick's runs missed. Ever.", c: 'bg-ice' },
+  { n: 'Learning', l: 'Guitar, currently', c: 'bg-fillet' },
+  { n: 'Yes', l: 'Access to frozen proteins', c: 'bg-red text-paper' },
+];
+const person = {
+  '@type': 'Person', '@id': `${SITE.url}/about/#will`, name: 'Will Finney', jobTitle: 'Founder, ArtIsFinishing',
+  worksFor: { '@id': `${SITE.url}/#org` }, homeLocation: { '@type': 'Place', name: 'Memphis, Tennessee' }, email: SITE.email,
+};
+---
+<Base title="About Will Finney" description="Will Finney has seen Widespread Panic more than 100 times, missed only two of Phish's Dick's runs, and has access to frozen proteins. He built the Cold Chain Method™ for touring musicians." og="about" schema={[{ '@type': 'ProfilePage', mainEntity: { '@id': `${SITE.url}/about/#will` } }, person]}>
+
+  <section class="relative overflow-hidden border-b-[3px] border-ink bg-ice">
+    <div class="halftone absolute inset-0"></div>
+    <div class="wrap relative grid items-center gap-10 py-12 md:grid-cols-[1fr_1fr] lg:py-16">
+      <div>
+        <h1 class="text-7xl sm:text-8xl">About Will</h1>
+        <p class="mt-4 font-display text-3xl">Founder, ArtIsFinishing. Professional audience member.</p>
+      </div>
+      <Pic name="will-freezer" widths={[520, 900]} ratio={[1000, 1050]} alt="Will Finney, arms crossed and smiling, next to a chest freezer labeled Cold Chain Certified" sizes="(min-width: 768px) 480px, 92vw" class="mx-auto h-auto w-full max-w-[480px]" eager />
+    </div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.4fr_1fr]">
+      <article class="prose-af max-w-2xl">
+        <p class="!mt-0 font-slab text-2xl leading-snug">I'm Will Finney, and I built the Cold Chain Method™.</p>
+        <p>I'm not a touring musician. I'm something more useful: a touring audience. I've seen Widespread Panic more than a hundred times. I've missed only two of Phish's Dick's runs. I'm learning guitar, which means I know just enough to respect what bands do every night, and just enough to see what they leave on the table.</p>
+        <p>Somewhere around my eightieth Panic show, I was standing in the merch line doing math. The band was going to load out with a crate of shirts nobody bought. Thousands of people were about to drive home to half-empty freezers. Everybody in that room was going to eat dinner tomorrow. Almost nobody in that room needed another shirt.</p>
+        <p>My day job gives me access to frozen proteins. A lot of frozen proteins. Everything else is a system.</p>
+        <p>The Cold Chain Method™ is everything I've learned from a lifetime on the other side of the stage, packaged for the people on it: what to put in the cooler at the merch table, how to turn a meet-and-greet into a tasting, and how to keep a fan's freezer full long after the tour leaves town.</p>
+        <p>I read every application myself. If your band has a van, a crowd and a cooler with nothing in it, I want to hear from you.</p>
+        <p class="marker !mt-8 text-3xl text-red">— Will</p>
+        <p class="text-sm text-ink/70">Memphis, Tennessee · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </article>
+      <aside aria-label="Will by the numbers" class="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1">
+        {stats.map((s) => (
+          <div class:list={['border-[3px] border-ink p-5 shadow-[6px_6px_0_#16120F]', s.c]}>
+            <p class="font-display text-5xl">{s.n}</p>
+            <p class="mt-1 font-semibold">{s.l}</p>
+          </div>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  <ApplyBand title="Will is reading applications now." sub="Tell him about your tour, your crowd and your cooler situation. He'll take it from there." />
+</Base>

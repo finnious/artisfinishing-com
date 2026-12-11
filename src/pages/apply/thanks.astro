@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+---
+<Base title="Application received" description="Your Cold Chain Method™ application is in the freezer." noindex og="apply">
+  <section class="rays relative overflow-hidden" style="--ray-a:#7FD0F0;--ray-b:#9ADBF4">
+    <div class="halftone absolute inset-0"></div>
+    <div class="wrap relative grid items-center gap-8 py-14 md:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h1 class="text-6xl sm:text-8xl">Your application is in the freezer.</h1>
+        <p class="mt-5 max-w-xl text-lg sm:text-xl">Will reviews every application personally. If your tour, your crowd and your cooler line up, you'll hear from <strong>will@artisfinishing.com</strong>. Add that address to your contacts so the email doesn't end up in the spam folder, which is the internet's equivalent of a warm van.</p>
+        <div class="mt-8 flex flex-wrap gap-4"><a href="/the-dream/" class="btn btn-paper">Run the dream math</a><a href="/" class="btn btn-red">Back home</a></div>
+        <p class="marker mt-6 text-2xl">Stay frozen.</p>
+      </div>
+      <Pic name="hero-system" widths={[560, 900]} ratio={[1000, 1100]} alt="Will Finney pointing at a binder labeled The System" sizes="(min-width: 768px) 440px, 80vw" class="mx-auto h-auto w-full max-w-[440px]" eager />
+    </div>
+  </section>
+</Base>

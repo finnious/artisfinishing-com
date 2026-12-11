@@ -1,0 +1,9 @@
+---
+import { LOGO } from '../data/site';
+interface Props { kind?: 'lockup' | 'mark'; option?: 'a' | 'b' | 'c' | 'd'; class?: string; label?: string }
+const { kind = 'lockup', option = LOGO, class: cls = '', label = 'ArtIsFinishing' } = Astro.props;
+const files = import.meta.glob('../../public/brand/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const raw = files[`../../public/brand/logo-${option}-${kind}.svg`] ?? '';
+const html = raw.replace('<svg ', `<svg class="${cls}" `).replace(/aria-label="[^"]*"/, `aria-label="${label}"`);
+---
+<Fragment set:html={html} />

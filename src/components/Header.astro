@@ -1,0 +1,31 @@
+---
+import Logo from './Logo.astro';
+import { NAV } from '../data/site';
+const path = Astro.url.pathname;
+---
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-gold focus:px-3 focus:py-2">Skip to content</a>
+<a href="/apply/" class="block bg-ink px-4 py-2 text-center text-sm font-semibold text-paper no-underline hover:text-gold">
+  <span class="text-gold">Cohort 1 applications are open.</span> Spots are limited by freezer space. Apply&nbsp;→
+</a>
+<header class="sticky top-0 z-40 border-b-[3px] border-ink bg-paper/95 backdrop-blur">
+  <div class="wrap flex items-center justify-between gap-4 py-2.5">
+    <a href="/" class="shrink-0 text-ink" aria-label="ArtIsFinishing home"><Logo class="h-11 w-auto sm:h-12" /></a>
+    <nav aria-label="Main" class="hidden items-center gap-6 lg:flex">
+      {NAV.map((n) => (
+        <a href={n.href} class:list={['font-display text-lg tracking-wide no-underline hover:text-red', path.startsWith(n.href) && 'text-red underline decoration-[3px]']}>{n.label}</a>
+      ))}
+      <a href="/apply/" class="btn btn-red !min-h-0 !py-2 !text-lg">Apply now</a>
+    </nav>
+    <details class="group relative lg:hidden">
+      <summary class="btn btn-paper !min-h-0 cursor-pointer list-none !px-4 !py-2 !text-lg [&::-webkit-details-marker]:hidden" aria-label="Menu">
+        <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
+      </summary>
+      <nav aria-label="Mobile" class="absolute right-0 mt-3 w-64 border-[3px] border-ink bg-paper p-4 shadow-[8px_8px_0_#16120F]">
+        <ul class="space-y-3">
+          {NAV.map((n) => <li><a href={n.href} class="font-display text-2xl no-underline hover:text-red">{n.label}</a></li>)}
+          <li><a href="/apply/" class="btn btn-red mt-2 w-full">Apply now</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

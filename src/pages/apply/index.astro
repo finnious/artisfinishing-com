@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { TIERS, money } from '../../data/tiers';
+
+const selects = {
+  shows_per_year: ['Under 10', '10–50', '51–100', '100–150', '150+', 'We never stop'],
+  crowd_size: ['Under 25', '25–100', '100–500', '500–2,000', '2,000+', 'Depends if the opener brings friends'],
+  vehicle: ['Van', 'Sprinter', 'Tour bus', 'Sedan', "My mom's Corolla", 'Other'],
+  power: ['Yes, we have an inverter', 'Cigarette lighter only', 'No power', 'What is an inverter?'],
+  cold_storage: ['Chest freezer', 'Foam coolers', 'A bathtub of ice', 'Nothing yet'],
+};
+const steps = [
+  { t: 'You apply', d: 'Tell Will about your act, your tour and your cooler situation.' },
+  { t: 'Will reviews', d: 'Personally. Usually standing next to a freezer.' },
+  { t: 'You hear back', d: 'By email, with next steps for Cohort 1.' },
+];
+---
+<Base title="Apply for Cohort 1" description="Apply for Cohort 1 of the Cold Chain Method™. Tell Will about your tour, your crowd and your cooler situation. No payment collected on this site." og="apply">
+
+  <section class="rays relative overflow-hidden border-b-[3px] border-ink" style="--ray-a:#F5B800;--ray-b:#F8C93A">
+    <div class="halftone absolute inset-0"></div>
+    <div class="wrap relative grid items-center gap-8 py-12 md:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h1 class="text-6xl sm:text-8xl">Apply for Cohort 1.</h1>
+        <p class="mt-5 max-w-xl text-lg sm:text-xl">Spots are limited by freezer space. Answer honestly. Will can tell when a band is exaggerating its crowd size. He's been in that crowd.</p>
+        <ol class="mt-8 grid gap-4 sm:grid-cols-3">
+          {steps.map((s, i) => (
+            <li class="border-[3px] border-ink bg-paper p-4 shadow-[5px_5px_0_#16120F]"><p class="font-display text-2xl"><span class="text-red">{i + 1}.</span> {s.t}</p><p class="mt-1 text-sm">{s.d}</p></li>
+          ))}
+        </ol>
+      </div>
+      <Pic name="mastermind" widths={[520, 900]} ratio={[1000, 1000]} alt="Will Finney seated with fingers steepled under a banner reading Freezer Burn Mastermind" sizes="(min-width: 768px) 420px, 80vw" class="mx-auto h-auto w-full max-w-[420px]" eager />
+    </div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="wrap py-14 sm:py-16">
+      <p id="form-error" hidden class="mb-8 border-[3px] border-ink bg-red p-4 font-semibold text-paper">Something was missing. Check the starred fields and try again. Your cooler is counting on you.</p>
+      <form id="apply" action="/api/apply" method="post" class="mx-auto max-w-3xl space-y-12">
+        <div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+        <fieldset class="card space-y-5 p-6 sm:p-8">
+          <legend class="-ml-2 bg-ink px-3 py-1 font-display text-2xl text-paper">1. You</legend>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="field"><span>Your name *</span><input class="input" name="name" required autocomplete="name" /></label>
+            <label class="field"><span>Email *</span><input class="input" type="email" name="email" required autocomplete="email" /></label>
+            <label class="field"><span>Band or artist name *</span><input class="input" name="act" required /></label>
+            <label class="field"><span>What do you play?</span><input class="input" name="role" placeholder="Guitar, vocals, the tambourine with conviction" /></label>
+            <label class="field"><span>Where can Will hear you?</span><input class="input" type="url" name="music_link" placeholder="https://" /><small>Spotify, Bandcamp, YouTube, anything.</small></label>
+            <label class="field"><span>Home base</span><input class="input" name="hometown" placeholder="City, state" /></label>
+            <label class="field sm:col-span-2"><span>Phone (optional)</span><input class="input" type="tel" name="phone" autocomplete="tel" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card space-y-5 p-6 sm:p-8">
+          <legend class="-ml-2 bg-ink px-3 py-1 font-display text-2xl text-paper">2. Your tour</legend>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="field"><span>Shows per year</span><select class="input" name="shows_per_year"><option value="">Choose one</option>{selects.shows_per_year.map((o) => <option>{o}</option>)}</select></label>
+            <label class="field"><span>Average crowd size *</span><select class="input" name="crowd_size" required><option value="">Choose one</option>{selects.crowd_size.map((o) => <option>{o}</option>)}</select></label>
+            <label class="field sm:col-span-2"><span>Where are you headed next? *</span><textarea class="input" name="tour_regions" required placeholder="Cities, regions, dates. Include anything over nine hours of driving; the Ice Route Planner needs to know."></textarea></label>
+            <label class="field"><span>Best merch night ever (in shirts)</span><input class="input" type="number" min="0" name="best_merch_night" inputmode="numeric" placeholder="35" /></label>
+            <label class="field"><span>Tour vehicle</span><select class="input" name="vehicle"><option value="">Choose one</option>{selects.vehicle.map((o) => <option>{o}</option>)}</select></label>
+            <label class="field"><span>Power in the vehicle?</span><select class="input" name="power"><option value="">Choose one</option>{selects.power.map((o) => <option>{o}</option>)}</select></label>
+            <label class="field"><span>Current cold storage</span><select class="input" name="cold_storage"><option value="">Choose one</option>{selects.cold_storage.map((o) => <option>{o}</option>)}</select></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card space-y-5 p-6 sm:p-8">
+          <legend class="-ml-2 bg-ink px-3 py-1 font-display text-2xl text-paper">3. The opportunity</legend>
+          <div class="space-y-3" role="radiogroup" aria-label="Package">
+            <p class="font-semibold">Which package are you applying for? *</p>
+            {TIERS.map((t) => (
+              <label class="flex cursor-pointer items-start gap-3 border-[3px] border-ink bg-paper p-4 has-[:checked]:bg-gold">
+                <input type="radio" name="package" value={t.id} required class="mt-1.5 h-5 w-5 accent-[#E0301E]" />
+                <span><span class="font-display text-2xl">{t.name} · {money(t.price)}</span><br /><span class="text-sm">{t.pitch}</span></span>
+              </label>
+            ))}
+            <label class="flex cursor-pointer items-start gap-3 border-[3px] border-ink bg-paper p-4 has-[:checked]:bg-gold">
+              <input type="radio" name="package" value="not-sure" class="mt-1.5 h-5 w-5 accent-[#E0301E]" />
+              <span><span class="font-display text-2xl">Not sure yet</span><br /><span class="text-sm">Will can help you pick your temperature.</span></span>
+            </label>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="field"><span>How many pounds could you move in one night?</span><input class="input" type="number" min="0" name="pounds_goal" inputmode="numeric" /><small>Dream big. Then add ice.</small></label>
+            <label class="field"><span>What's your merch table missing?</span><input class="input" name="merch_gap" placeholder="Besides chicken" /></label>
+            <label class="field sm:col-span-2"><span>What's standing between you and frozen protein revenue?</span><textarea class="input" name="obstacle"></textarea></label>
+            <label class="field sm:col-span-2"><span>Anything else Will should know?</span><textarea class="input" name="anything_else"></textarea></label>
+          </div>
+          <label class="flex items-start gap-3"><input type="checkbox" name="vegetarian_waitlist" value="yes" class="mt-1 h-5 w-5 accent-[#E0301E]" /><span>Some of my fans are vegetarian. Put me on the Plant-Based Encore waitlist.</span></label>
+        </fieldset>
+
+        <div class="space-y-5">
+          <label class="flex items-start gap-3"><input type="checkbox" name="consent" value="yes" required class="mt-1 h-5 w-5 accent-[#E0301E]" /><span>I've read the <a href="/privacy/" class="font-semibold text-red underline">Privacy Policy</a> and I'm OK with Will reading all of this. *</span></label>
+          <button type="submit" class="btn btn-red w-full !text-2xl sm:w-auto">Submit my application</button>
+          <p class="text-sm text-ink/70">No payment is collected on this site. Submitting an application doesn't sign you up for anything except Will's attention.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  if (params.get('error')) document.getElementById('form-error')?.removeAttribute('hidden');
+  const pick = params.get('package');
+  if (pick) {
+    const r = document.querySelector<HTMLInputElement>(`input[name="package"][value="${CSS.escape(pick)}"]`);
+    if (r) r.checked = true;
+  }
+</script>
