@@ -28,12 +28,14 @@ npx wrangler dev  # site + the /api/apply form handler, locally
 
 Content lives in `src/data/`: `tiers.ts` (packages and benefits), `dreams.ts`, `faq.ts`, `site.ts` (logo choice, email, nav).
 
-## Hosting on Cloudflare (Workers + static assets)
+## Hosting (Cloudflare)
 
-1. Cloudflare dashboard → Workers & Pages → Create → Import a repository → `finnious/artisfinishing-com`.
-2. Build command `npm run build`, deploy command `npx wrangler deploy`. Production branch: `main`.
-3. Turn on preview URLs for non-production branches. The `redesign` branch then gets its own preview URL.
-4. When the preview is approved: merge `redesign` into `main`, then in the Worker's Settings → Domains & Routes add `www.artisfinishing.com` and `artisfinishing.com` (redirect apex → www). This replaces the old GitHub Pages site. Turn off GitHub Pages in the repo settings afterwards.
+- DNS: artisfinishing.com is on Cloudflare (nameservers graham/priscilla.ns.cloudflare.com, set at Namecheap).
+- Worker `artisfinishing` (Workers Builds, production branch `main`): build `npm run build`, deploy `npx wrangler deploy`.
+  Custom domains: `www.artisfinishing.com` and `artisfinishing.com`. A Redirect Rule sends the root domain to www (301, path and query kept). Always Use HTTPS is on.
+  Pushing any other branch creates a preview at `<branch>-artisfinishing.scott-971.workers.dev`.
+- Worker `artisfinishing-old` (production branch `legacy`): the original 2025 page, archived at https://old.artisfinishing.com (noindex).
+- The site used to be on GitHub Pages; that is no longer in the DNS path.
 
 ## Application form
 
