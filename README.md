@@ -39,11 +39,12 @@ Content lives in `src/data/`: `tiers.ts` (packages and benefits), `dreams.ts`, `
 
 ## Application form
 
-The form posts to `/api/apply` (`worker/index.js`), which validates it, drops spam (honeypot), then forwards it to a Google Apps Script web app that writes a row to a Google Sheet and emails will@artisfinishing.com. Setup steps are at the top of `scripts/apply-webhook.gs`. Until `APPLY_WEBHOOK_URL` is set, applications are only written to the Worker logs.
+The form posts to `/api/apply` (`worker/index.js`), which validates it, drops spam (honeypot) and emails the application through Cloudflare Email Routing (`send_email` binding `APPLY_EMAIL`) from apply@artisfinishing.com to the inbox in the `APPLY_NOTIFY_TO` secret, with Reply-To set to the applicant.
+Optional: set `APPLY_WEBHOOK_URL` / `APPLY_WEBHOOK_SECRET` to also log applications to a Google Sheet (see `scripts/apply-webhook.gs`).
 
 ## Email
 
-will@artisfinishing.com needs to exist before launch: add artisfinishing.com as a Google Workspace alias domain (same as drinkmemphisbeer.com) and create the address or alias.
+Cloudflare Email Routing is on for artisfinishing.com. will@artisfinishing.com forwards to a verified destination inbox (set in Cloudflare > Email Routing > Routing rules).
 
 ## Images
 

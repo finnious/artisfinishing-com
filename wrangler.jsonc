@@ -10,8 +10,11 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
-  // Secrets (set in the Cloudflare dashboard or with `wrangler secret put`):
-  //   APPLY_WEBHOOK_URL     Google Apps Script web-app URL (see scripts/apply-webhook.gs)
-  //   APPLY_WEBHOOK_SECRET  any long random string; paste the same value into the Apps Script
+  "observability": { "enabled": true },
+  // Sends each application through Cloudflare Email Routing (enabled on artisfinishing.com).
+  "send_email": [{ "name": "APPLY_EMAIL" }]
+  // Secrets (Cloudflare dashboard > Worker > Settings > Variables and secrets):
+  //   APPLY_NOTIFY_TO       inbox that receives applications (must be a verified Email Routing destination)
+  //   APPLY_WEBHOOK_URL     optional: Google Apps Script web-app URL (see scripts/apply-webhook.gs)
+  //   APPLY_WEBHOOK_SECRET  optional: shared secret for the webhook
 }
